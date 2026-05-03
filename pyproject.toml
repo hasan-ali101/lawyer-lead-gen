@@ -1,0 +1,37 @@
+[project]
+name = "partner_alerts"
+version = "0.1.0"
+description = "law firm lead generation"
+requires-python = ">=3.12"
+dependencies= [
+    "flask>=3.0",
+    "sqlalchemy>=2.0",
+    "apscheduler>=3.10",
+    "httpx>=0.27",
+    "feedparser>=6.0",
+    "trafilatura>=1.12",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "anthropic>=0.40",
+    "resend>=2.4",
+    "python-dotenv>=1.0",
+    "click>=8.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-httpx>=0.30",
+    "pytest-mock>=3.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/partner_alerts"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
